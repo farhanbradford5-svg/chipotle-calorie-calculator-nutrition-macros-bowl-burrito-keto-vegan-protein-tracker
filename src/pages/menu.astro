@@ -255,7 +255,7 @@ const schema = [
   .row-group { display: block; font-size: 0.71rem; font-weight: 400; color: var(--ink-3); }
   table.data td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-  .cat-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 0.7rem; }
+  .cat-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 0.7rem; }
   .cat-note {
     background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
     padding: 0.8rem 1rem; border-top: 3px solid var(--cat, var(--line-2));
