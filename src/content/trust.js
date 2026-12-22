@@ -86,6 +86,7 @@ export const TRUST = [
           `Site launch — initial ingredient set transcribed from published data, portion multipliers established at 0.5 / 1.0 / 1.5 / 2.0`,
           `Salsa heat ratings added to the calculator, taken from Chipotle's own mild / medium / hot labels`,
           `Per-ingredient pages added for 26 menu items, all drawing on the same figures as the calculator`,
+          `Tortilla and vinaigrette pages added in December 2026, using figures already in the calculator`,
         ],
       },
     ],

@@ -26,7 +26,7 @@ const decode = (s) =>
 const walk = (d) =>
   readdirSync(d).flatMap((f) => {
     const p = join(d, f);
-    return statSync(p).isDirectory() ? walk(p) : p.endsWith('.html') ? [p] : [];
+    return statSync(p).isDirectory() ? walk(p) : p.endsWith('.html') && !p.endsWith('404.html') ? [p] : [];
   });
 
 const pages = walk(DIST).map((file) => {

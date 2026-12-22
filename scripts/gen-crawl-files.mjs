@@ -66,12 +66,23 @@ const routes = [
   ...TRUST.map((t) => `${t.path.replace(/\/$/, '')}/`),
 ].filter((r) => !held.has(r.replace(/\/$/, '')));
 
-const today = new Date().toISOString().slice(0, 10);
+// Real content dates, not the build date. Stamping every URL with the day of the
+// build claimed that all pages had changed whenever one did, which teaches a
+// crawler to ignore the field. Add or move a line here when a page changes.
+const LAST_CHANGED = '2026-09-08';
+const CHANGED = {
+  '/menu/': '2026-12-22',
+  '/menu/tortilla/': '2026-12-22',
+  '/menu/vinaigrette/': '2026-12-22',
+  '/menu/chicken-burrito/': '2026-12-22',
+  '/menu/chicken-salad/': '2026-12-22',
+  '/methodology/': '2026-12-22',
+};
 writeFileSync(
   'public/sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${routes.map((r) => `  <url>\n    <loc>${SITE}${r}</loc>\n    <lastmod>${today}</lastmod>\n  </url>`).join('\n')}
+${routes.map((r) => `  <url>\n    <loc>${SITE}${r}</loc>\n    <lastmod>${CHANGED[r] ?? LAST_CHANGED}</lastmod>\n  </url>`).join('\n')}
 </urlset>
 `
 );

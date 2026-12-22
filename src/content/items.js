@@ -1,8 +1,10 @@
 import { FORMAT_ITEMS } from './items-formats.js';
 import { BASE_ITEMS } from './items-bases.js';
 import { TOPPING_ITEMS } from './items-toppings.js';
+import { EXTRA_ITEMS } from './items-extra.js';
 
-export const ITEMS = [...FORMAT_ITEMS, ...BASE_ITEMS, ...TOPPING_ITEMS];
+const ORIGINAL_ITEMS = [...FORMAT_ITEMS, ...BASE_ITEMS, ...TOPPING_ITEMS];
+export const ITEMS = [...ORIGINAL_ITEMS, ...EXTRA_ITEMS];
 
 const SMALL = new Set(['at', 'a', 'in', 'of', 'and', 'the', 'for', 'to', 'per']);
 export const titleCase = (s) =>
@@ -34,7 +36,7 @@ export const ITEM_GROUP = {
   cheese: 'Toppings', lettuce: 'Toppings', 'fajita-veggies': 'Toppings',
   'salsa-verde': 'Salsas', 'fresh-tomato-salsa': 'Salsas',
   'roasted-chili-corn-salsa': 'Salsas', 'hot-salsa': 'Salsas',
-  chips: 'Sides',
+  chips: 'Sides', tortilla: 'Sides', vinaigrette: 'Toppings',
 };
 
 // Ingredient id -> item page, so /menu table rows can link to the right page.
@@ -45,13 +47,22 @@ export const PAGE_FOR_INGREDIENT = Object.fromEntries(
 // D9: each item page links to the next two items in its own category, which
 // gives every page two contextual inbound links beyond /menu without reusing
 // any anchor text more than twice site-wide.
+//
+// Later additions name their own related items and are left out of the rotation,
+// so publishing one does not rewrite the related links on pages already ranking.
+const EXTRA_RELATED = {
+  tortilla: ['chicken-burrito', 'chicken-tacos'],
+  vinaigrette: ['chicken-salad', 'guacamole'],
+};
+
 export function siblingsFor(slug) {
+  if (EXTRA_RELATED[slug]) return EXTRA_RELATED[slug].map((s) => bySlug.get(s));
   const group = ITEM_GROUP[slug];
-  const members = ITEMS.filter((i) => ITEM_GROUP[i.slug] === group);
+  const members = ORIGINAL_ITEMS.filter((i) => ITEM_GROUP[i.slug] === group);
   if (members.length < 3) {
     // A category too small to supply siblings borrows from the whole set.
-    const others = ITEMS.filter((i) => i.slug !== slug);
-    const start = ITEMS.findIndex((i) => i.slug === slug);
+    const others = ORIGINAL_ITEMS.filter((i) => i.slug !== slug);
+    const start = ORIGINAL_ITEMS.findIndex((i) => i.slug === slug);
     return [others[start % others.length], others[(start + 7) % others.length]];
   }
   const i = members.findIndex((m) => m.slug === slug);

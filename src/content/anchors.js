@@ -4,6 +4,7 @@
 // stable between builds and no phrase is reused more than a couple of times.
 import { ITEMS } from './items.js';
 import { DIETS } from './diets.js';
+import { EXTRA_ITEMS } from './items-extra.js';
 
 const POOLS = {
   '/': [
@@ -71,8 +72,15 @@ const POOLS = {
   ],
 };
 
-// Stable ordering across the site.
-const ORDER = [...ITEMS.map((i) => `item:${i.slug}`), ...DIETS.map((d) => `diet:${d.slug}`)];
+// Stable ordering across the site. Items added later go after the diet pages,
+// because a new entry in the middle would change the anchors on every page
+// that follows it.
+const EXTRA = new Set(EXTRA_ITEMS.map((i) => i.slug));
+const ORDER = [
+  ...ITEMS.filter((i) => !EXTRA.has(i.slug)).map((i) => `item:${i.slug}`),
+  ...DIETS.map((d) => `diet:${d.slug}`),
+  ...EXTRA_ITEMS.map((i) => `item:${i.slug}`),
+];
 
 // `offset` lets one page use two different phrasings for the same target
 // without repeating itself.

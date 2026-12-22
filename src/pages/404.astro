@@ -1,0 +1,29 @@
+---
+// Built to /404.html. Without this file Cloudflare Pages answers every unknown
+// URL with the homepage and a 200, so any mistyped link became a duplicate of
+// the homepage.
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Page Not Found — ChipotleMacros"
+  description="This page does not exist. Use the nutrition calculator or the full menu table instead."
+  path="/404"
+  noindex
+  schema={[]}
+>
+  <div class="wrap page">
+    <h1>That page does not exist</h1>
+    <p>The link may be old or mistyped. These should get you to what you need:</p>
+    <ul>
+      <li><a href="/">Chipotle nutrition calculator</a></li>
+      <li><a href="/menu/">Nutrition for every menu item</a></li>
+      <li><a href="/guides/sodium/">Sodium by ingredient</a></li>
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .page { padding: 1.6rem 0 3rem; }
+  .page h1 { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.1rem); margin-bottom: 0.7rem; }
+</style>

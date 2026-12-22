@@ -12,7 +12,7 @@ const dec = (s) =>
 const walk = (d) =>
   readdirSync(d).flatMap((f) => {
     const p = join(d, f);
-    return statSync(p).isDirectory() ? walk(p) : p.endsWith('.html') ? [p] : [];
+    return statSync(p).isDirectory() ? walk(p) : p.endsWith('.html') && !p.endsWith('404.html') ? [p] : [];
   });
 
 const BOOL = /^(is|are|does|do|can|will|should|has|have|did|was|were)\b/i;

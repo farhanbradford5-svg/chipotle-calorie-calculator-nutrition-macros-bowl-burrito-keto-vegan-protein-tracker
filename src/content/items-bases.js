@@ -31,7 +31,7 @@ export const BASE_ITEMS = [
     faq: [
       {
         q: 'Is a Chipotle salad actually lower in calories?',
-        a: `Yes, a Chipotle salad is lower in calories than the equivalent bowl, by ${bowl('chicken').cal - N.salad('chicken').cal} calories, as long as the dressing stays off. The chipotle-honey vinaigrette is ${ing('vinaigrette').cal} calories, which cancels most of that saving and adds ${ing('vinaigrette').na} mg of sodium on top. Without dressing the salad lands at ${fmt(N.salad('chicken').cal)} calories against the bowl's ${fmt(bowl('chicken').cal)}.`,
+        a: `Yes, a Chipotle salad is lower in calories than the equivalent bowl, by ${bowl('chicken').cal - N.salad('chicken').cal} calories, as long as the dressing stays off. The <a href="/menu/vinaigrette/">chipotle-honey vinaigrette</a> is ${ing('vinaigrette').cal} calories, which cancels most of that saving and adds ${ing('vinaigrette').na} mg of sodium on top. Without dressing the salad lands at ${fmt(N.salad('chicken').cal)} calories against the bowl's ${fmt(bowl('chicken').cal)}.`,
       },
       {
         q: 'Does the salad come with dressing included?',

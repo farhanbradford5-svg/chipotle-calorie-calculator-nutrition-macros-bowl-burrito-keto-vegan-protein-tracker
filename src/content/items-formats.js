@@ -262,7 +262,7 @@ export const FORMAT_ITEMS = [
     faq: [
       {
         q: 'How many calories does the flour tortilla add?',
-        a: `The flour tortilla adds ${TORTILLA.cal} calories to an order, along with ${TORTILLA.c} g of carbohydrate, ${TORTILLA.f} g of fat and ${TORTILLA.na} mg of sodium. It is the single largest fixed addition available short of choosing a side, and it is the only difference between a burrito at ${fmt(N.burrito('chicken').cal)} calories and the same fillings in a bowl at ${fmt(bowl('chicken').cal)}.`,
+        a: `<a href="/menu/tortilla/">The flour tortilla</a> adds ${TORTILLA.cal} calories to an order, along with ${TORTILLA.c} g of carbohydrate, ${TORTILLA.f} g of fat and ${TORTILLA.na} mg of sodium. It is the single largest fixed addition available short of choosing a side, and it is the only difference between a burrito at ${fmt(N.burrito('chicken').cal)} calories and the same fillings in a bowl at ${fmt(bowl('chicken').cal)}.`,
       },
       {
         q: 'Is a burrito or a bowl better if I am watching carbs?',
