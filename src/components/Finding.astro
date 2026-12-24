@@ -1,0 +1,24 @@
+---
+/** Our own result, worked out by scripts/finding.mjs and saved in finding.json. */
+import f from '../data/finding.json';
+const day = new Date(`${f.date}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+---
+<section class="finding" id="finding">
+  <h2>{f.h2}</h2>
+  <p>{f.lead}</p>
+  <div class="finding-t" tabindex="0" role="region" aria-label={f.h2}><table><caption>{f.h2}</caption><thead><tr>{f.head.map((h) => <th scope="col">{h}</th>)}</tr></thead><tbody>{f.rows.map((r) => <tr>{r.map((c, i) => (i ? <td>{c}</td> : <th scope="row">{c}</th>))}</tr>)}</tbody></table></div>
+  <p>{f.note}</p>
+  <p class="finding-s">Our own calculation, by Muhammad Farhan, <time datetime={f.date}>{day}</time>. You may quote it with a link to this page.</p>
+</section>
+<style is:global>
+  .finding { max-width: 62rem; margin: 3rem auto; padding: 0 1rem; box-sizing: border-box; }
+  .finding h2 { margin: 0 0 0.6rem; }
+  .finding p { max-width: 70ch; margin: 0 0 1rem; line-height: 1.65; }
+  .finding-t { overflow-x: auto; margin: 0 0 1rem; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); border-radius: 10px; }
+  .finding caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .finding table { width: 100%; border-collapse: collapse; margin: 0; font-size: 0.97rem; }
+  .finding th, .finding td { text-align: left; padding: 0.55rem 0.8rem; border: 0; border-bottom: 1px solid color-mix(in srgb, currentColor 14%, transparent); font-variant-numeric: tabular-nums; color: inherit; background: none; text-transform: none; letter-spacing: 0; }
+  .finding thead th { font-weight: 700; background: color-mix(in srgb, currentColor 7%, transparent); }
+  .finding tbody tr:last-child > * { border-bottom: 0; }
+  .finding .finding-s { font-size: 0.9rem; opacity: 0.85; }
+</style>

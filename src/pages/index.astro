@@ -1,4 +1,5 @@
 ---
+import Finding from '../components/Finding.astro';
 import Base from '../layouts/Base.astro';
 import Calculator from '../components/Calculator.astro';
 import { CATEGORIES, FORMATS, METRICS } from '../data/nutrition.js';
@@ -302,6 +303,7 @@ const schema = [
       </p>
     </section>
 
+    <Finding />
     <section aria-labelledby="faq-h">
       <h2 id="faq-h">Chipotle nutrition questions</h2>
       <div class="faq">

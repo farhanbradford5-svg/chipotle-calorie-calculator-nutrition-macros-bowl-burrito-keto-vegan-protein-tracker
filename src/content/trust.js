@@ -19,7 +19,7 @@ export const TRUST = [
       },
       {
         heading: 'Who maintains it',
-        body: `One person, working from Chipotle's published nutrition data rather than from lab testing or user submissions. There is no editorial team, and this page would be dishonest if it implied otherwise. Corrections are welcome and get applied quickly — <a href="/contact/">how to reach us</a>.`,
+        body: `<span id="maintainer"></span><a href="https://www.linkedin.com/in/digitalfarhan/" rel="me noopener">Muhammad Farhan</a>, a full-stack engineer passionate about building tools that simplify everyday workflows, working from Chipotle's published nutrition data rather than from lab testing or user submissions. There is no editorial team, and this page would be dishonest if it implied otherwise. Corrections are welcome and get applied quickly — <a href="/contact/">how to reach us</a>.`,
       },
       {
         heading: 'Independence',

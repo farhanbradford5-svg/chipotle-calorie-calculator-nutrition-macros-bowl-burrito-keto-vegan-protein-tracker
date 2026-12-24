@@ -1,10 +1,12 @@
 import { defineConfig } from 'astro/config';
+import seoFinish from './seo-finish.mjs';
 
 // Pages held back from indexing. Kept in one place so the sitemap generator,
 // the llms.txt generator and the page's own robots meta tag cannot disagree.
 export const NOINDEX = ['/guides/vs-fast-food'];
 
 export default defineConfig({
+  integrations: [seoFinish({ site: 'https://chipotlemacros.com', date: '2026-12-22', dates: { '/': '2026-12-24' }, about: '/about/#maintainer', byline: true })],
   site: 'https://chipotlemacros.com',
   output: 'static',
 
